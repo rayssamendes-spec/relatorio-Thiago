@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thiago · Relatório de Performance Instagram · Abril 2026</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+          serif: ['"Playfair Display"', 'serif'],
+          numbers: ['"Plus Jakarta Sans"', 'sans-serif'],
+        },
+        colors: {
+          'corporate-navy': '#002147',
+          'corporate-gold': '#B8860B',
+          'corporate-slate': '#1e293b',
+          'corporate-ivory': '#F8F7F4',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  body {
+    background-color: #F8F7F4;
+    color: #1e293b;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: #B8860B; color: #fff; }
+
+  .gold-gradient { background: linear-gradient(135deg, #B8860B 0%, #D4AF37 100%); }
+  .report-shadow { box-shadow: 0 4px 30px rgba(0,0,0,0.05); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scaleX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .anim-fade-up { animation: fadeUp 1s ease-out both; }
+  .anim-fade-in { animation: fadeIn 1s ease-out both; }
+  .anim-scale-x { animation: scaleX 1.5s ease-out both; transform-origin: left; }
+  .delay-500  { animation-delay: .5s; }
+  .delay-800  { animation-delay: .8s; }
+  .delay-1000 { animation-delay: 1s; }
+  .live-dot { animation: pulseDot 1.5s ease-in-out infinite; }
+
+  .radial-gold { background: radial-gradient(circle at 50% 50%, #B8860B, transparent 70%); }
+
+  .kpi-card { transition: transform .3s ease, box-shadow .3s ease; }
+  .kpi-card:hover { transform: translateY(-4px); box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+
+  .campaign-row { transition: transform .3s ease; }
+  .campaign-row:hover { transform: translateX(4px); }
+
+  .ranking-row { transition: background-color .3s ease; }
+  .ranking-row:hover { background-color: #FAF9F6; }
+
+  .table-scroll {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  @media (max-width: 768px) {
+    .table-scroll {
+      mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
+      -webkit-mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
+    }
+  }
+
+  @media print {
+    .no-print { display: none !important; }
+    section { break-inside: avoid; }
+    .table-scroll { mask-image: none; -webkit-mask-image: none; }
+  }
+</style>
+</head>
+<body class="bg-corporate-ivory">
+
+<!-- ========== CAPA ========== -->
+<section class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-corporate-navy text-white px-4 sm:px-6 py-12">
+  <div class="z-10 text-center max-w-4xl anim-fade-up w-full">
+    <div class="flex items-center justify-center mb-6 sm:mb-8">
+      <div class="w-8 sm:w-16 h-1 gold-gradient"></div>
+      <span class="mx-3 sm:mx-4 font-serif text-xl sm:text-3xl tracking-[0.2em] font-light">THIAGO</span>
+      <div class="w-8 sm:w-16 h-1 gold-gradient"></div>
+    </div>
+    <h1 class="text-4xl sm:text-5xl md:text-7xl font-serif mb-4 sm:mb-6 leading-tight anim-fade-in delay-500">
+      Relatório de Performance
+    </h1>
+    <p class="text-base sm:text-xl md:text-2xl font-light text-gray-300 mb-8 sm:mb-12 tracking-wide uppercase anim-fade-in delay-800">
+      Instagram • Abril 2026
+    </p>
+    <div class="h-px w-full bg-corporate-gold opacity-50 mb-6 sm:mb-8 anim-scale-x delay-1000"></div>
+    <p class="font-sans text-[10px] sm:text-sm tracking-widest opacity-60 uppercase">
+      Período: 01/04/2026 a 30/04/2026
+    </p>
+  </div>
+  <div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+    <div class="absolute inset-0 radial-gold"></div>
+  </div>
+</section>
+
+<!-- ========== HEADER ========== -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-100 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3 no-print">
+  <span class="font-serif font-bold tracking-wider text-corporate-navy text-sm sm:text-base">THIAGO</span>
+  <nav class="hidden md:flex gap-8 text-[10px] font-bold tracking-[0.2em] text-corporate-slate uppercase">
+    <a href="#kpi" class="hover:text-corporate-gold transition-colors">KPIs</a>
+    <a href="#campanhas" class="hover:text-corporate-gold transition-colors">Campanhas</a>
+    <a href="#ranking" class="hover:text-corporate-gold transition-colors">Top Performance</a>
+    <a href="#resumo" class="hover:text-corporate-gold transition-colors">Resumo</a>
+  </nav>
+  <div class="flex items-center gap-2 sm:gap-3">
+    <span class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold tracking-widest px-3 py-1.5 rounded-sm uppercase">
+      <span class="live-dot w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+      Live Data
+    </span>
+    <button onclick="window.print()" class="gold-gradient text-white text-[9px] sm:text-[10px] font-bold tracking-widest px-3 sm:px-4 py-2 rounded-sm shadow-sm uppercase whitespace-nowrap">
+      Baixar PDF
+    </button>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6">
+
+  <!-- ========== KPIs PRINCIPAIS ========== -->
+  <section id="kpi" class="py-12 sm:py-16 md:py-20">
+    <div class="mb-8 sm:mb-12 flex flex-col md:flex-row md:justify-between md:items-end gap-3">
+      <div>
+        <span class="text-corporate-gold text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-2 sm:mb-3 block underline decoration-2 underline-offset-8">Métricas Globais</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif text-corporate-navy">Indicadores de Performance</h2>
+      </div>
+      <div class="text-[10px] font-bold tracking-[0.2em] text-gray-400 uppercase">
+        Período: Abril/2026
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+
+      <div class="kpi-card bg-white p-5 sm:p-7 report-shadow border border-gray-100">
+        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Investimento Total</span>
+        <div class="text-3xl sm:text-4xl font-numbers font-bold text-corporate-navy mt-2 tracking-tight">R$ 453,91</div>
+        <div class="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-gray-100 flex items-center justify-between">
+          <span class="text-[10px] text-gray-400 italic font-medium">Total gasto no mês</span>
+          <i data-lucide="activity" class="w-3 h-3 text-corporate-gold opacity-60"></i>
+        </div>
+      </div>
+
+      <div class="kpi-card bg-white p-5 sm:p-7 report-shadow border border-gray-100">
+        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Impressões</span>
+        <div class="text-3xl sm:text-4xl font-numbers font-bold text-corporate-navy mt-2 tracking-tight">56.178</div>
+        <div class="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-gray-100 flex items-center justify-between">
+          <span class="text-[10px] text-gray-400 italic font-medium">Impactado no mês</span>
+          <i data-lucide="activity" class="w-3 h-3 text-corporate-gold opacity-60"></i>
+        </div>
+      </div>
+
+      <div class="kpi-card bg-white p-5 sm:p-7 report-shadow border border-gray-100">
+        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Alcance</span>
+        <div class="text-3xl sm:text-4xl font-numbers font-bold text-corporate-navy mt-2 tracking-tight">23.600</div>
+        <div class="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-gray-100 flex items-center justify-between">
+          <span class="text-[10px] text-gray-400 italic font-medium">Pessoas únicas</span>
+          <i data-lucide="activity" class="w-3 h-3 text-corporate-gold opacity-60"></i>
+        </div>
+      </div>
+
+      <div class="kpi-card bg-white p-5 sm:p-7 report-shadow border border-gray-100">
+        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Visitas ao Perfil</span>
+        <div class="text-3xl sm:text-4xl font-numbers font-bold text-corporate-navy mt-2 tracking-tight">1.022</div>
+        <div class="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-gray-100 flex items-center justify-between">
+          <span class="text-[10px] text-gray-400 italic font-medium">Tráfego no Instagram</span>
+          <i data-lucide="activity" class="w-3 h-3 text-corporate-gold opacity-60"></i>
+        </div>
+      </div>
+
+      <div class="kpi-card bg-white p-5 sm:p-7 report-shadow border border-gray-100">
+        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Novos Seguidores</span>
+        <div class="text-3xl sm:text-4xl font-numbers font-bold text-corporate-navy mt-2 tracking-tight">2</div>
+        <div class="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-gray-100 flex items-center justify-between">
+          <span class="text-[10px] text-gray-400 italic font-medium">Crescimento da base</span>
+          <i data-lucide="activity" class="w-3 h-3 text-corporate-gold opacity-60"></i>
+        </div>
+      </div>
+
+      <div class="kpi-card bg-white p-5 sm:p-7 report-shadow border border-gray-100">
+        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Frequência Média</span>
+        <div class="text-3xl sm:text-4xl font-numbers font-bold text-corporate-navy mt-2 tracking-tight">2,38</div>
+        <div class="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-gray-100 flex items-center justify-between">
+          <span class="text-[10px] text-gray-400 italic font-medium">Exibições por pessoa</span>
+          <i data-lucide="activity" class="w-3 h-3 text-corporate-gold opacity-60"></i>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- ========== EFICIÊNCIA ========== -->
+<section class="bg-corporate-navy text-white py-16 sm:py-20 md:py-24 px-4 sm:px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-8 sm:mb-12 text-center md:text-left">
+      <span class="text-corporate-gold text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-2 sm:mb-3 block">Eficiência de Conversão</span>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-serif font-bold">Métricas de Engajamento</h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-12">
+      <div class="border-l-2 border-corporate-gold/30 md:border-l md:border-white/10 pl-4 sm:pl-6">
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 sm:mb-3">CTR Médio</div>
+        <div class="text-2xl sm:text-3xl md:text-4xl font-numbers font-bold text-corporate-gold">1,82%</div>
+      </div>
+      <div class="border-l-2 border-corporate-gold/30 md:border-l md:border-white/10 pl-4 sm:pl-6">
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 sm:mb-3">CPM Médio</div>
+        <div class="text-2xl sm:text-3xl md:text-4xl font-numbers font-bold text-corporate-gold">R$ 8,08</div>
+      </div>
+      <div class="border-l-2 border-corporate-gold/30 md:border-l md:border-white/10 pl-4 sm:pl-6">
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 sm:mb-3">Hook Rate</div>
+        <div class="text-2xl sm:text-3xl md:text-4xl font-numbers font-bold text-corporate-gold">17,38%</div>
+      </div>
+      <div class="border-l-2 border-corporate-gold/30 md:border-l md:border-white/10 pl-4 sm:pl-6">
+        <div class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 sm:mb-3">Hold Rate</div>
+        <div class="text-2xl sm:text-3xl md:text-4xl font-numbers font-bold text-corporate-gold">2,00%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6">
+
+  <!-- ========== CAMPANHAS ========== -->
+  <section id="campanhas" class="py-12 sm:py-16 md:py-20">
+
+    <div class="bg-white p-5 sm:p-8 report-shadow border border-gray-100 max-w-3xl mx-auto">
+      <div class="flex items-center justify-between mb-6 sm:mb-8 gap-2">
+        <h3 class="text-base sm:text-xl font-serif font-bold text-corporate-navy flex items-center gap-2">
+          <i data-lucide="clock" class="text-amber-500 w-4 h-4 sm:w-5 sm:h-5"></i>
+          Posts Impulsionados
+        </h3>
+        <span class="text-[9px] font-bold tracking-widest bg-amber-50 text-amber-700 px-2 sm:px-3 py-1 uppercase whitespace-nowrap">Stby</span>
+      </div>
+
+      <div class="campaign-row flex justify-between items-start py-4 border-b border-gray-50 gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="text-[11px] sm:text-xs font-bold text-corporate-navy uppercase break-words leading-snug">Post — "Não importa se você está no..."</div>
+          <div class="text-[10px] text-gray-400 mt-1 space-y-0.5">
+            <div><span class="font-bold tracking-widest uppercase">Gasto:</span> R$ 303,27</div>
+            <div><span class="font-bold tracking-widest uppercase">Alcance:</span> 14.420 · <span class="font-bold tracking-widest uppercase">Imps:</span> 35.311</div>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-xl sm:text-2xl font-numbers font-bold text-corporate-gold leading-none">686</div>
+          <div class="text-[9px] text-gray-400 uppercase tracking-widest mt-1">Visitas Perfil</div>
+        </div>
+      </div>
+
+      <div class="campaign-row flex justify-between items-start py-4 gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="text-[11px] sm:text-xs font-bold text-corporate-navy uppercase break-words leading-snug">Post — "Ontem foi assim… Sócios..."</div>
+          <div class="text-[10px] text-gray-400 mt-1 space-y-0.5">
+            <div><span class="font-bold tracking-widest uppercase">Gasto:</span> R$ 150,64</div>
+            <div><span class="font-bold tracking-widest uppercase">Alcance:</span> 9.180 · <span class="font-bold tracking-widest uppercase">Imps:</span> 20.867</div>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-xl sm:text-2xl font-numbers font-bold text-corporate-gold leading-none">336</div>
+          <div class="text-[9px] text-gray-400 uppercase tracking-widest mt-1">Visitas Perfil</div>
+        </div>
+      </div>
+
+      <div class="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-gray-100 flex justify-between items-center">
+        <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Total investido</span>
+        <span class="font-numbers font-bold text-corporate-navy text-sm sm:text-base">R$ 453,91</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ========== RANKING ========== -->
+  <section id="ranking" class="py-12 sm:py-16 md:py-20">
+    <div class="text-center mb-8 sm:mb-12">
+      <span class="text-corporate-gold text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-2 sm:mb-3 block underline decoration-2 underline-offset-8">Destaques Financeiros</span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-corporate-navy">Ranking de Investimento</h2>
+      <p class="text-[10px] text-gray-400 mt-3 md:hidden italic">Arraste a tabela para ver mais →</p>
+    </div>
+
+    <div class="border border-gray-100 report-shadow bg-white overflow-x-auto table-scroll">
+      <table class="w-full text-left border-collapse min-w-[820px]">
+        <thead class="bg-corporate-navy text-white text-[10px] uppercase tracking-widest">
+          <tr>
+            <th class="px-4 sm:px-6 py-3 sm:py-4 w-16 sm:w-20">Pós.</th>
+            <th class="px-4 sm:px-6 py-3 sm:py-4">Post</th>
+            <th class="px-4 sm:px-6 py-3 sm:py-4">Status</th>
+            <th class="px-4 sm:px-6 py-3 sm:py-4">Investimento</th>
+            <th class="px-4 sm:px-6 py-3 sm:py-4">Impacto (Imps)</th>
+            <th class="px-4 sm:px-6 py-3 sm:py-4 text-right">Visitas Perfil</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="ranking-row border-b border-gray-100">
+            <td class="px-4 sm:px-6 py-4 sm:py-5 font-numbers text-xl sm:text-2xl font-bold text-corporate-gold/70">1º</td>
+            <td class="px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-sm font-bold text-corporate-navy uppercase">Post — "Não importa se você está no..."</td>
+            <td class="px-4 sm:px-6 py-4 sm:py-5">
+              <span class="text-[9px] font-bold tracking-widest bg-amber-50 text-amber-700 px-2 sm:px-3 py-1 uppercase whitespace-nowrap">Pausada</span>
+            </td>
+            <td class="px-4 sm:px-6 py-4 sm:py-5 font-numbers font-bold text-corporate-navy text-xs sm:text-base whitespace-nowrap">R$ 303,27</td>
+            <td class="px-4 sm:px-6 py-4 sm:py-5 font-numbers text-gray-400 text-xs sm:text-base">35.311</td>
+            <td class="px-4 sm:px-6 py-4 sm:py-5 text-right font-numbers text-corporate-gold font-bold text-lg sm:text-xl">686</td>
+          </tr>
+          <tr class="ranking-row">
+            <td class="px-4 sm:px-6 py-4 sm:py-5 font-numbers text-xl sm:text-2xl font-bold text-corporate-gold/70">2º</td>
+            <td class="px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-sm font-bold text-corporate-navy uppercase">Post — "Ontem foi assim… Sócios..."</td>
+            <td class="px-4 sm:px-6 py-4 sm:py-5">
+              <span class="text-[9px] font-bold tracking-widest bg-amber-50 text-amber-700 px-2 sm:px-3 py-1 uppercase whitespace-nowrap">Pausada</span>
+            </td>
+            <td class="px-4 sm:px-6 py-4 sm:py-5 font-numbers font-bold text-corporate-navy text-xs sm:text-base whitespace-nowrap">R$ 150,64</td>
+            <td class="px-4 sm:px-6 py-4 sm:py-5 font-numbers text-gray-400 text-xs sm:text-base">20.867</td>
+            <td class="px-4 sm:px-6 py-4 sm:py-5 text-right font-numbers text-corporate-gold font-bold text-lg sm:text-xl">336</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========== RESUMO EXECUTIVO ========== -->
+  <section id="resumo" class="py-12 sm:py-16 md:py-20">
+    <div class="mb-6 sm:mb-10">
+      <span class="text-corporate-gold text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-2 sm:mb-3 block underline decoration-2 underline-offset-8">Análise Consolidada</span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif text-corporate-navy">Resumo Executivo</h2>
+    </div>
+
+    <div class="bg-white p-6 sm:p-10 md:p-14 report-shadow border border-gray-100">
+      <p class="text-sm sm:text-base md:text-lg text-corporate-slate leading-relaxed mb-4 sm:mb-6">
+        No período de Abril/2026, os posts impulsionados no Instagram geraram
+        <span class="font-numbers font-bold text-corporate-gold">56.178 impressões</span>,
+        alcançando <span class="font-numbers font-bold text-corporate-gold">23.600 pessoas únicas</span>
+        com frequência média de <span class="font-numbers font-bold text-corporate-gold">2,38</span> exibições por pessoa.
+      </p>
+      <p class="text-sm sm:text-base md:text-lg text-corporate-slate leading-relaxed mb-4 sm:mb-6">
+        O conteúdo direcionou
+        <span class="font-numbers font-bold text-corporate-gold">1.022 visitas ao perfil</span>,
+        com CTR médio de <span class="font-numbers font-bold text-corporate-gold">1,82%</span>
+        e CPM de <span class="font-numbers font-bold text-corporate-gold">R$ 8,08</span> —
+        sustentado por um Hook Rate de <span class="font-numbers font-bold text-corporate-gold">17,38%</span>
+        que indica boa retenção inicial dos espectadores.
+      </p>
+      <p class="text-sm sm:text-base md:text-lg text-corporate-slate leading-relaxed">
+        O investimento total foi de
+        <span class="font-numbers font-bold text-corporate-gold">R$ 453,91</span>,
+        distribuído entre <span class="font-numbers font-bold text-corporate-gold">2 posts impulsionados</span>,
+        ambos atualmente pausados. O post de melhor performance —
+        <span class="font-bold text-corporate-navy">"Não importa se você está no..."</span> —
+        concentrou <span class="font-numbers font-bold text-corporate-gold">66,8%</span> do investimento
+        e gerou <span class="font-numbers font-bold text-corporate-gold">686</span> das visitas ao perfil.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== RODAPÉ ========== -->
+<footer class="bg-white border-t border-gray-100 py-10 sm:py-16 px-4 sm:px-6">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-6 md:gap-8">
+    <div class="hidden md:block"></div>
+    <div class="text-center order-1 md:order-2">
+      <div class="font-serif tracking-[0.3em] sm:tracking-[0.5em] font-bold text-corporate-navy text-2xl sm:text-3xl">THIAGO</div>
+      <p class="text-[9px] font-bold text-gray-400 uppercase tracking-[0.2em] sm:tracking-[0.3em] mt-2 sm:mt-3 px-2">
+        Compromisso com o Legado e Excelência em Dados
+      </p>
+    </div>
+    <div class="text-center md:text-right order-2 md:order-3">
+      <div class="text-[9px] font-bold text-gray-300 uppercase tracking-widest">Referência</div>
+      <p class="text-[11px] font-bold text-corporate-navy uppercase tracking-wider mt-1">ABRIL-IG-2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>
